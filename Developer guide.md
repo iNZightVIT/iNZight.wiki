@@ -28,13 +28,21 @@ Basically, R is using lexical scoping system and copy-on-modify. Every object/va
 
 ### situation 1: lexical scoping allow us to print 1 from this code
 `a <- 2 `
+
 `g <- function() {`
+
 `  a <- 1`
+
 `  h <- function() {`
+
 `    print(a)`
+
 `  }`
+
 `  h()`
+
 `}`
+
 `g()`
  
 ### situation 2: cross functional environment, print outcome is 2
