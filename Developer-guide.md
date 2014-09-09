@@ -15,14 +15,18 @@ In summary, complier/Imperative programming encourage user to use modify-in-plac
 If you find they (code/program) are wrong please forgive the embarrass that we are not using the most proper tool to do the task.
 
 
-### reference and lexical scoping
+### Reference semantics, lexical scoping and Mutable stage
 I think this is the most important thing when you are trying to understand the advanced level of R. Hadley advanced R website gives a really precise explanation, you should check the two links first.
 
 function:    http://adv-r.had.co.nz/Functions.html
 
 environment: http://adv-r.had.co.nz/Environments.html
 
+modification: http://adv-r.had.co.nz/memory.html#modification
 
+Basically, R is using lexical scoping system and copy-on-modify. Every object/value passed as an argument in a function will be created a copy in this environment once they have been used. This garbage will automatically be cleaned once this function end. **This implies we can't easily use the default setting in R to achieve mutable object**. In GUI design, amounts of code are used for mutable variable/value input/output. We need a way to create mutable stage object.
+
+Also, gWidget is the main source we used to create Gtk GUI in R. There are two version of gWidgets. iNZight V1 and VIT are using gWidget, iNZight V2 is using gWidget2. Most of the function share the same names between two version but have some slightly different. I will give a explanation later (_Chapter:The comparison of iNZight V1, V2 and even V3 discussion_).
 
 ## where we have used object-oriented programming and that we have used functional programming and why
 
