@@ -27,17 +27,16 @@ modification: http://adv-r.had.co.nz/memory.html#modification
 Basically, R is using lexical scoping system and copy-on-modify. Every object/value passed as an argument in a function will be created a copy in this environment once they have been used. This garbage will automatically be cleaned once this function end. **This implies we can't easily use the default setting in R to achieve mutable object**. In GUI design, amounts of code are used for mutable variable/value input/output. We need a way to create mutable stage object. Meanwhile, lexical scoping can't easily to find object/value/variable across different function environment, example will show below:
 
 ### situation 1: lexical scoping allow us to print 1 from this code
-`
-a <- 2 
-g <- function() {
-  a <- 1
-  h <- function() {
-    print(a)
-  }
-  h()
-}
-g()
-` 
+`a <- 2 `
+`g <- function() {`
+`  a <- 1`
+`  h <- function() {`
+`    print(a)`
+`  }`
+`  h()`
+`}`
+`g()`
+ 
 ### situation 2: cross functional environment, print outcome is 2
 However, the below is not straight forward:
 `
