@@ -26,7 +26,33 @@ modification: http://adv-r.had.co.nz/memory.html#modification
 
 Basically, R is using lexical scoping system and copy-on-modify. Every object/value passed as an argument in a function will be created a copy in this environment once they have been used. This garbage will automatically be cleaned once this function end. **This implies we can't easily use the default setting in R to achieve mutable object**. In GUI design, amounts of code are used for mutable variable/value input/output. We need a way to create mutable stage object. Meanwhile, lexical scoping can't easily to find object/value/variable across different function environment, example will show below:
 
-`g <- f()` 
+`
+## situation 1: lexical scoping allow us to print 1 from this code
+a <- 2 
+g <- function() {
+  a <- 1
+  h <- function() {
+    print(a)
+  }
+  h()
+}
+g()
+` 
+However, the below is not straight forward:
+`
+## situation 2: cross functional environment, print outcome is 2
+a <- 2
+g <- function(){
+  a <- 1
+}
+g()
+
+h <- function(){
+  print(a)
+}
+h()
+`
+In GUI design, situation 2 is more high demand than situation 1. Situation 1 is the default setting from R. This  again is the reference problem. The next chapter I will give a more fully explanation of how different task requirement force us to use different strategy. 
 
 Also, gWidget is the main source we used to create Gtk GUI in R. There are two version of gWidgets. iNZight V1 and VIT are using gWidget, iNZight V2 is using gWidget2. Most of the function share the same names between two version but have some slightly different. I will give a explanation later (_Chapter:The comparison of iNZight V1, V2 and even V3 discussion_).
 
