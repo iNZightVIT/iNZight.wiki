@@ -17,7 +17,9 @@ If you find they (code/program) are wrong please forgive the embarrass that we a
 
 ### reference and lexical scoping
 I think this is the most important thing when you are trying to understand the advanced level of R. Hadley advanced R website gives a really precise explanation, you should check the two links first.
+
 function:    http://adv-r.had.co.nz/Functions.html
+
 environment: http://adv-r.had.co.nz/Environments.html
 
 
