@@ -105,4 +105,19 @@ What I did is extensively rely on "<<-" to achieve assigning value to target var
 I have solved the question 0 above, then we discuss question 1 and 2. There is no too big issue to use class in the design of modelling fitting and time series module. Although I can use or I should use, at that moment, we have a time pressure to build model fitting module. Conservatively, at that moment, there is seldom R users using R5 system; it may describe pretty well but nobody can answer us in University of Auckland quickly if we were too rely on R5. Thus, I decide not using R5 in this stage. 
 
 Hadley did say the following:
+> Modifying values in a parent environment is an important technique because it is one way to generate “mutable state” in R. Mutable state is normally hard because every time it looks like you’re modifying an object, you’re actually creating and then modfiying a copy. However, if you do need mutable objects and your code is not very simple, it’s usually better to use reference classes.
 
+> If you’ve programmed in a mainstream OO language, RC will seem very natural. But because they can introduce side effects through mutable state, they are harder to understand. For example, when you usually call f(a, b) in R you can assume that a and b will not be modified. But if a and b are RC objects, they might be modified in the place. Generally, when using RC objects you want to minimise side effects as much as possible, and use them only where mutable states are absolutely required. The majority of functions should still be “functional”, and free of side effects. This makes code easier to reason about and easier for other R programmers to understand.
+
+For macro's task, iNZight Base is the graph windows which require to reactive immediately to the data manipulation and visualization and automatically update value and graphics according to user behaviors. This is relied heavily on the "side-effect" part in object-oriented programming. R5 should be a good choice for him to create mutable stage in a more complex scenario. The more detail you can check below:
+
+OO--- RC: http://adv-r.had.co.nz/OO-essentials.html#rc
+
+You can also see the main panle, menu, submenu and subsubmenu are well structured because of R5. Classes can be defined as menu and its child submenu, etc. The gWidgets2 author suggest us to use RC and the final result is convincing.
+
+So far, I have tried to display the history of that time when we take decision of how to build the program. We gained some valuable experience to use R5, gWidgets2 at that time. For a point of review, I personally think protytype-based programming can efficiently manage our code in GUI (not the computation part), less verbose and more precise. However, in other hands, this is not the R suggested class system, avoiding this potential problem should put into the first place. R5 is great, particularly in the big task, for modules in iNZight such as modelling fitting, time series, MR, I think it is some kinds of too much. However, if time permit, writing in R5 keep us an consistent way of code. (iNZightVIT also using R5) 
+
+### V3
+This is according to what I discuss with Hadley wickham in 2014 R auckland meetup event, my shiny experience and some embarrass situation in iNZight MAC version currently.
+For V3 discussion, Hadley suggested to use HTML/CSS/JS to replace the traditional solution of Gtk. He also used **qt base** GUI tool, he think no that good, in which gWidget2 provide us an interface to **qtbase**.  Benefit of using HTML/CSS/JS can be concluded as: 1. larger community so that you can solve your questions easily. 2. supporting svg graphics so that we can have a more dynamic data visualization. 3. strong compatibility, mainly avoiding the problems from MAC.
+The main disadvantage is to build server. However, the iNZight Online now is running on the science IT and testing well so far. It might be the prototype of iNZight V3.  
