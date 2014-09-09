@@ -49,14 +49,22 @@ Basically, R is using lexical scoping system and copy-on-modify. Every object/va
 However, the below is not straight forward:
 `
 a <- 2
+
+
 g <- function(){
+
   a <- 1
+
 }
+
 g()
 
 h <- function(){
+
   print(a)
+
 }
+
 h()
 `
 In GUI design, situation 2 is more high demand than situation 1. Situation 1 is the default setting from R. This  again is the reference problem. The next chapter I will give a more fully explanation of how different task requirement force us to use different strategy. 
