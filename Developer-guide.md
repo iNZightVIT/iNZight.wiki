@@ -55,9 +55,54 @@ In GUI design, situation 2 is more high demand than situation 1. Situation 1 is 
 
 Also, gWidget is the main source we used to create Gtk GUI in R. There are two version of gWidgets. iNZight V1 and VIT are using gWidget, iNZight V2 is using gWidget2. Most of the function share the same names between two version but have some slightly different. I will give a explanation later (_Chapter:The comparison of iNZight V1, V2 and even V3 discussion_).
 
-## where we have used object-oriented programming and that we have used functional programming and why
+## where we have used object-oriented programming and that we have used functional programming
 
+### Why --- the necessity in GUI passed-by-reference and When we not using it.
 
+## the comparison of iNZight V1, V2 and even V3 discussion.
+### V1
+In iNZight V1 version, previous developer used the reference semantics. The syntax is following:
+```R
+modify <- function(x) {
+  x$a <- 2
+  invisible()
+}
+x_e <- new.env()
+x_e$a <- 1
+modify(x_e)
+x_e$a
+#> [1] 2
+```
+For short, using reference semantics gives us a fastest way (THIS < S4 < R5) to modify-in-place. Modify-in-place character is widely using in object-oriented system but using this we lack the other benefit from object-oriented programming (CLASS,etc.). The iNZight V1 version was using extensively e$ symbol to storage almost every functions, object and value. We thought this is not efficient (verbose but without CLASS in object-oriented) and also conflict to the default lexical scoping. Usually, lexical scoping gives us a clear path to find variable in enclosing environment. We consider V1 method (constructing a particular environment object by `new.env()` then pass this object to entry different layers) hard to debug or do independently test for the later developer, we then decided to build another way.   
 
-## the comparison of iNZightVIT V1, V2 and even V3 discussion.
+### V2
+Honestly, V2 is not satisfied in the developer group. At that moment, we are facing several problems:
+
+1. switching gWidget to gWidget2 (gWidget author give up and recreate gWidget2) 
+
+2. constructing the iNZight modelfitting module
+
+3. updating the iNZight graphics functionality (due to the problem in gWidget) 
+
+What V1 did is not generally good in this stage, the following questions are essential requirement when we decide what kind of ability we should have.
+
+0. How we build the mutable stage in the code?
+
+1. Do we need Class and its inherits？
+
+2. Do we want the code to be complex, structural (like Java generic/C++ template) and double way (data used as input to one object, and this object output can use to update the its input) or simple, fast and single way (only read data and then return data, no big requirement to be **synchronization**) 
+
+The project was planned as these:
+1. I (Junjie Zeng) suggested to change to a more easy-read syntax. I took charge in the ModelFitting and TS.
+2. Macro Kaupa suggested to use RC to mimic the MVC structure like in Java. He took charge in iNZight Base.
+
+In my situation, the priority is to build a usable, robust enough and easy debug style for modelling fitting. I decided to use the default functional programming idea --- closure to create mutable stage. The detail you can read here:
+
+Functional programming---Section “Mutable stage”: http://adv-r.had.co.nz/Functional-programming.html#closures
+
+What I did is extensively rely on "<<-" to achieve assigning value to target variable in the parent calling environment. Because the interactive requirement in modelling fitting and time series module is not big, so I can write less code, spend less time and consistent syntax like normal R did to write the function. Notice here, I also use some functions provided by gWidget2 to achieve some hard reference (these functions are svalue, tags; you may see svalue extensively. I am not too like to use tags in gWidget because it allows you to write you program horizontal increase (Classes) not vertical increase （environments/functions layers）, R is stronger in vertical way in default.)
+
+I have solved the question 0 above, then we discuss question 1 and 2. There is no too big issue to use class in the design of modelling fitting and time series module. Although I can use or I should use, at that moment, we have a time pressure to build model fitting module. Conservatively, at that moment, there is seldom R users using R5 system; it may describe pretty well but nobody can answer us in University of Auckland quickly if we were too rely on R5. Thus, I decide not using R5 in this stage. 
+
+Hadley did say the following:
 
