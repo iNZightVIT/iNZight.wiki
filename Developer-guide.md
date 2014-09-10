@@ -8,15 +8,15 @@ I shouldn't be the correct guy to talk this here. However, if you are also lack 
 
 A naïve classification would be R using interpreter whereas Java, etc. using complier (some functional programming like LISP also uses compiler; R 2.14.0 version started to use complier to generate byte-code in the base function written in R code; many basic functions used pre-compiled C/C++ functions in R.). For GUI, complier mechanism provides a really helpful check and also the essential --- inheritance and reference marking before running time. I am not a computer scientist; what I saw is thousands of success project using compiler style to build their GUI app successfully. This mechanism (complier) ensure the variable binding would not be conflict and easy to be find across function/environment before the running time, the compile process will automatically test the possibility wrong.
 
-R is more closing to functional programming (they suggest you to write functional programming but some packages provide you to touch the S3/S4/R5 or even prototype object-oriented system), interpreter plays a important role for normal R user than compiler did. However, this is often not a good tools for a real big GUI program. The basic character in GUI I think is the reference, this can be a benefit if you are a high experience CS guy or may be a potential threaten when your first language is R. Reference can save us many times to cope with cross functional environments problem, which always promise us to find the correct place of the variable sitting. In R, copy-on-modify, not modify-in-place, is the first principle. And you may also familiar with lexical scoping. We have done some ways to fix this, and work well so far. 
+R is more closing to functional programming (they suggest you to write functional programming but some packages provide you to touch the S3/S4/R5 or even prototype object-oriented system), interpreter plays a important role for normal R user than compiler did. However, this is often not a good tools for a real big GUI program. The basic character in GUI I think is the reference, this can be a benefit if you are a high experience mainstream OO guy or may be a potential threaten when your first language is R. Reference can save us many times to cope with cross functional environments problem, which always promise us to find the correct place of the variable sitting, both in memory and in Hash Table. In R, copy-on-modify, not modify-in-place, is the first principle. And you may also familiar with lexical scoping. We have done some ways to fix this, and work well so far. 
 
-In summary, complier/Imperative programming encourage user to use modify-in-place whereas functional programming encourage user to use copy-on-modify. 
+For short, complier/Imperative programming encourage user to use modify-in-place whereas functional programming encourage user to use copy-on-modify. 
 
 If you find they (code/program) are wrong please forgive the embarrass that we are not using the most proper tool to do the task.
 
 
 ### Reference semantics, lexical scoping and Mutable stage
-I think this is the most important thing when you are trying to understand the advanced level of R. Hadley advanced R website gives a really precise explanation, you should check the two links first.
+I think this is the most important thing when you are trying to understand the advanced level of R. Hadley advanced-R website gives a really precise explanation, you should check the links first.
 
 function:    http://adv-r.had.co.nz/Functions.html
 
@@ -24,7 +24,7 @@ environment: http://adv-r.had.co.nz/Environments.html
 
 modification: http://adv-r.had.co.nz/memory.html#modification
 
-Basically, R is using lexical scoping system and copy-on-modify. Every object/value passed as an argument in a function will be created a copy in this environment once they have been used. This garbage will automatically be cleaned once this function end. **This implies we can't easily use the default setting in R to achieve mutable object**. In GUI design, amounts of code are used for mutable variable/value input/output. We need a way to create mutable stage object. Meanwhile, lexical scoping can't easily to find object/value/variable across different function environment, example will show below:
+Basically, R is using lexical scoping system and copy-on-modify. Every object/value passed as an argument in a function will be created a copy in this environment once they have been used. This garbage will automatically be cleaned once this function end. **This implies we can't easily use the default setting in R to achieve mutable object**. In GUI design, amounts of code are used for mutable variable/value input/output. We need a way to create mutable stage object. Meanwhile, lexical scoping can't easily to find object/value/variable across non-parent function environment, example will show below:
 ```R
 ### situation 1: lexical scoping allow us to print 1 from this code
 a <- 2 
@@ -37,7 +37,7 @@ g <- function() {
 }
 g()
 ```
-However, the below is not straight forward:
+`g` function generate itself environment, and the calling environment of `h` function is here, thus, using `parent.frame` of `h` will return `g` environment. `a <- 1` will be the first match when we call `h`. However, the below is not straight forward:
 ```R 
 ### situation 2: cross functional environment, print outcome is 2
 a <- 2
@@ -51,13 +51,44 @@ h <- function(){
 }
 h()
 ```
-In GUI design, situation 2 is more high demand than situation 1. Situation 1 is the default setting from R. This  again is the reference problem. The next chapter I will give a more fully explanation of how different task requirement force us to use different strategy. 
+If we have used `<<-` rather than `<-/=` we can update the `a` value to become 2 but violate the global variable `a` in global environment. In GUI design, situation 2 is more high demand than situation 1. Situation 1 is the default setting from R. This again is the reference problem. The next chapter I will give a more fully explanation of how different task requirement force us to use different strategy. 
 
-Also, gWidget is the main source we used to create Gtk GUI in R. There are two version of gWidgets. iNZight V1 and VIT are using gWidget, iNZight V2 is using gWidget2. Most of the function share the same names between two version but have some slightly different. I will give a explanation later (_Chapter:The comparison of iNZight V1, V2 and even V3 discussion_).
+Also, gWidget is the main source we used to create Gtk GUI in R. There are two version of gWidgets. gWidgets1 is using S4 inside whereas gWidgets2 is using S3. Most of the function share the same names between two version but have some slightly different. I will give a explanation later (_Chapter:The comparison of iNZight V1, V2 and even V3 discussion_).
 
 ## where we have used object-oriented programming and that we have used functional programming
+1. iNZightVIT: gWidgets + R5
+
+2. iNZight V1: gWidgets + env.object 
+
+3. iNZight V2: gWidgets2 + R5
+
+Currently, we are using gWidgets1 and gWigets2 in the same time (iNZight VIT + V2). The reason for not changing iNZightVIT to gWidgets2 is no time for this. 
+
+Notice, env.object is using the `new.env()` to create a separate environment object which has the reference semantics and being introduced in environment link above.  
 
 ### Why --- the necessity in GUI passed-by-reference and When we not using it.
+In GUI design, pass-by-reference promises us to only send memory address to different places rather than create a copy/clone. For big size data, this is a straight forward way to avoid memory leak. Any program with automatically garbage clean will affect a lot when memory leak. We are not too scaring this problem in iNZight but we are using the other benefit from pass-by-reference. One can then modify-in-place in somewhere that object not sitting. A simple example below shows a daily task in GUI:
+```
+modify <- function(x) {
+  x$a <- 2
+  invisible()
+}
+x_e <- new.env()
+x_e$a <- 1
+modify(x_e)
+x_e$a
+#> [1] 2
+```
+The `modify` is a function that will update `a` value such as data manipulation task modifying a object in a submenu window and this automatically update the value through all the other windows (Windows here can be parent or nonparent, i.e., parent class and its subclass or different independent classes). In a complex situation, we don't need extra code to achieve updating in functional programming but this happens implicitly and requires a extra care.   
+
+For module design, I would like to make sure user click the button to open a window and the window itself only contains the current stage of data, which is no matter what the later change of our data the data in model fitting and time series, etc. should be the same as the data when we activate the module. I allow a copy in these modules to protect any possible change in the iNZight Base environment will affect the outcome of our data. Also, this can save a lot code for describing class if we have a clear vertical layer structure in sub module. 
+
+A extra list here is describing some possible term I used that may be confused you.
+iNZight Base: including data manipulation menu, graphics, etc.
+
+iNZight Module: Advanced analysis modules such as modeling fitting and time series, MR, etc. You may also check the github iNZightModule repository.
+
+In short, we are on purposely allowing iNZight Base environment to be high interactive where someplace changes all the others change whereas the iNZightModule will always make a copy once we call that module to ensure the data stage being lock in that calling time, and thus any changes between modules will not affect themselves respectively, changes happen in their own place.
 
 ## the comparison of iNZight V1, V2 and even V3 discussion.
 ### V1
