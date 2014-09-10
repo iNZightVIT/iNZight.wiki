@@ -92,7 +92,7 @@ In short, we are on purposely allowing iNZight Base environment to be high inter
 
 ## the comparison of iNZight V1, V2 and even V3 discussion.
 ### V1
-In iNZight V1 version, previous developer used the reference semantics. The syntax is following:
+In iNZight V1 version, previous developer used environment to act reference semantics. The syntax is following:
 ```R
 modify <- function(x) {
   x$a <- 2
@@ -104,24 +104,24 @@ modify(x_e)
 x_e$a
 #> [1] 2
 ```
-For short, using reference semantics gives us a fastest way (THIS < S4 < R5) to modify-in-place. Modify-in-place character is widely using in object-oriented system but using this we lack the other benefit from object-oriented programming (CLASS,etc.). The iNZight V1 version was using extensively e$ symbol to storage almost every functions, object and value. We thought this is not efficient (verbose but without CLASS in object-oriented) and also conflict to the default lexical scoping. Usually, lexical scoping gives us a clear path to find variable in enclosing environment. We consider V1 method (constructing a particular environment object by `new.env()` then pass this object to entry different layers) hard to debug or do independently test for the later developer, we then decided to build another way.   
+For short, using environment only gives us a fastest way (THIS < S4 < R5) to modify-in-place. Modify-in-place character is widely using in object-oriented system but using this we lack the other benefit from object-oriented programming (CLASS,etc.). The iNZight V1 version was using extensively e$ symbol (`e <- new.env()`) to storage almost every functions, variables and values. We thought this is not efficient (not too verbose but without CLASS in OOP) and also has conflict to the default lexical scoping. Usually, lexical scoping gives us a clearer path to find/read variables in enclosing environment. We consider V1 method (constructing a particular environment object by `new.env()` then pass this object to entry different layers or inside different functions) hard to debug or do independently test for the follower developer, we then decided to build in a new way.   
 
 ### V2
-Honestly, V2 is not satisfied in the developer group. At that moment, we are facing several problems:
+Honestly, V2 is not perfect. At that moment, we are facing several problems:
 
 1. switching gWidget to gWidget2 (gWidget author give up and recreate gWidget2) 
 
 2. constructing the iNZight modelfitting module
 
-3. updating the iNZight graphics functionality (due to the problem in gWidget) 
+3. updating the iNZight base/graphics functionality (due to the problem in gWidget) 
 
-What V1 did is not generally good in this stage, the following questions are essential requirement when we decide what kind of ability we should have.
+What V1 did is not generally good in this stage, the V1 method even make developer hard to split the code into small piece to build and test. The following questions are essential requirement when we decide what kind of ability we should trade-off.
 
 0. How we build the mutable stage in the code?
 
 1. Do we need Class and its inherits？
 
-2. Do we want the code to be complex, structural (like Java generic/C++ template) and double way (data used as input to one object, and this object output can use to update the its input) or simple, fast and single way (only read data and then return data, no big requirement to be **synchronization**) 
+2. Do we want the code to be complex, structural (like Java generic/C++ template) and double way (data used as input to one object, and this object output can use to update its input data, in JS, this is like double-bind)  or simple, fast and single way (only read data and then return image of tranformed or subset of data, no big requirement to be **synchronization** or write onto the data source) 
 
 The project was planned as these:
 1. I (Junjie Zeng) suggested to change to a more easy-read syntax. I took charge in the ModelFitting and TS.
@@ -131,9 +131,9 @@ In my situation, the priority is to build a usable, robust enough and easy debug
 
 Functional programming---Section “Mutable stage”: http://adv-r.had.co.nz/Functional-programming.html#closures
 
-What I did is extensively rely on "<<-" to achieve assigning value to target variable in the parent calling environment. Because the interactive requirement in modelling fitting and time series module is not big, so I can write less code, spend less time and consistent syntax like normal R did to write the function. Notice here, I also use some functions provided by gWidget2 to achieve some hard reference (these functions are svalue, tags; you may see svalue extensively. I am not too like to use tags in gWidget because it allows you to write you program horizontal increase (Classes) not vertical increase （environments/functions layers）, R is stronger in vertical way in default.)
+What I did is extensively rely on "<<-" to achieve assigning value to target variable in the parent calling environment. Because the interactive requirement in modelling fitting and time series module is not big (seldom times we need to use `<<-` which is return/write value to the last environment), so I can write less code, spend less time and consistent syntax like normal R did to write the function and focus the outcome on each environment. Notice here, I also use some functions provided by gWidget2 to achieve some hard reference (these functions are `svalue()`, `tags()`; you may see svalue extensively in the code. I am not too like to use `tags()` in gWidget because it allows you to write you program horizontal increase (Classes) not vertical increase （environments/functions layers）, R is stronger in vertical way in default. I think we should always try to find way to achieve parent-child struture not CLASSES).
 
-I have solved the question 0 above, then we discuss question 1 and 2. There is no too big issue to use class in the design of modelling fitting and time series module. Although I can use or I should use, at that moment, we have a time pressure to build model fitting module. Conservatively, at that moment, there is seldom R users using R5 system; it may describe pretty well but nobody can answer us in University of Auckland quickly if we were too rely on R5. Thus, I decide not using R5 in this stage. 
+I have solved the question 0 above, then we discuss question 1 and 2. There is no too big issue to use CLASS in the design of modelling fitting and time series module. Although I can use or I should use, at that moment, we have a time pressure to build model fitting module. Conservatively, there was seldom R users using R5 system; it may describe pretty well but nobody can answer us in University of Auckland quickly if we were too rely on R5. Thus, I decide not using R5 in this stage. 
 
 Hadley did say the following:
 > Modifying values in a parent environment is an important technique because it is one way to generate “mutable state” in R. Mutable state is normally hard because every time it looks like you’re modifying an object, you’re actually creating and then modfiying a copy. However, if you do need mutable objects and your code is not very simple, it’s usually better to use reference classes.
@@ -144,11 +144,11 @@ For macro's task, iNZight Base is the graph windows which require to reactive im
 
 OO--- RC: http://adv-r.had.co.nz/OO-essentials.html#rc
 
-You can also see the main panle, menu, submenu and subsubmenu are well structured because of R5. Classes can be defined as menu and its child submenu, etc. The gWidgets2 author suggest us to use RC and the final result is convincing.
+You can also see the main panel, menu, submenu and subsubmenu are well structured because of R5. Classes can be defined as menu and its child submenu, etc. The gWidgets2 author suggest us to use RC and the final result is convincing.
 
 So far, I have tried to display the history of that time when we take decision of how to build the program. We gained some valuable experience to use R5, gWidgets2 at that time. For a point of review, I personally think protytype-based programming can efficiently manage our code in GUI (not the computation part), less verbose and more precise. However, in other hands, this is not the R suggested class system, avoiding this potential problem should put into the first place. R5 is great, particularly in the big task, for modules in iNZight such as modelling fitting, time series, MR, I think it is some kinds of too much. However, if time permit, writing in R5 keep us an consistent way of code. (iNZightVIT also using R5) 
 
 ### V3
 This is according to what I discuss with Hadley wickham in 2014 R auckland meetup event, my shiny experience and some embarrass situation in iNZight MAC version currently.
-For V3 discussion, Hadley suggested to use HTML/CSS/JS to replace the traditional solution of Gtk. He also used **qt base** GUI tool, he think no that good, in which gWidget2 provide us an interface to **qtbase**.  Benefit of using HTML/CSS/JS can be concluded as: 1. larger community so that you can solve your questions easily. 2. supporting svg graphics so that we can have a more dynamic data visualization. 3. strong compatibility, mainly avoiding the problems from MAC.
+For V3 discussion, Hadley suggested to use HTML/CSS/JS to replace the traditional solution of Gtk. He also used **qt base** GUI tool, he think no that good, noticing gWidget2 also provide us an interface to **qtbase**.  Benefit of using HTML/CSS/JS can be concluded as: 1. larger community so that you can solve your questions easily. 2. supporting svg graphics so that we can have a more dynamic data visualization. 3. strong compatibility, mainly avoiding the problems from MAC.
 The main disadvantage is to build server. However, the iNZight Online now is running on the science IT and testing well so far. It might be the prototype of iNZight V3.  
