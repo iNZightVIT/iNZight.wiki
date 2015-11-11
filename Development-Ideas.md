@@ -1,0 +1,3 @@
+# New Features for Development
+
+We have loads of new ideas that we want to implement in iNZight. Here are some of the main ones that should fit into a fairly "self-contained" project.
