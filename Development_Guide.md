@@ -1,8 +1,4 @@
-# Welcome to the iNZight wiki!
-This is a developer guide for a quick idea of how the current programming structure comes from.
-This includes some ideas of object-oriented programming and functional programming discussion (the core is modify-in-place and copy-on-modify), where we used these two and why we used them there properly.
-
-## The Basic Difference from complier/byte-code/Imperative programming to R
+# The Basic Difference from complier/byte-code/Imperative programming to R
 ### complier and interpreter
 I shouldn't be the correct guy to talk this here. However, if you are also lack of computer science background like me, I am happy to share something that I touch before when I try to write different parts of this app.
 
