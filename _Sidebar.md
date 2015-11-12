@@ -1,6 +1,6 @@
 1. [[Home|Home]]
 
-2. [[Installation|Installation]]
+2. [[Install|Install iNZight]]
 
 3. [[Development|Development]]
   - [[Guide|Developers' Guide]]
