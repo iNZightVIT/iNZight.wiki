@@ -3,6 +3,5 @@
 2. [[Installation|Install]]
 
 3. [[Development|Development]]
-
   - [[Guide|Developers' Guide]]
   - [[New Ideas|Development Ideas]]
