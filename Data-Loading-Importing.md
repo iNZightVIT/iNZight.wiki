@@ -42,6 +42,6 @@ __Smarter__: when user selects a file, check the extension, and display the gues
 
 __Flexible__: provide controls for stuff like delimiter (`,`, `;`, `.`, ...), encoding, localisation, data types(??). These could again be applied to the first few lines of the file and displayed (like Excel, I think).
 
-### More Format
+### More Formats
 
 Importing from as many formats as possible: Excel (on mac, linux, ...), SPSS, SAS, ...
