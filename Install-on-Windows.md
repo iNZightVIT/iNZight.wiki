@@ -6,7 +6,8 @@ __DISCLAIMER__: iNZight has been developed as a GUI tool targeted towards non-ex
 
 We have our own repository hosting all of our `iNZight*` packages (and a few others). To add this, use the following:
 ```R
-options(repos = c('your_favourite_CRAN_mirror', 'http://docker.stat.auckland.ac.nz/R'))
+options(repos = c('your_favourite_CRAN_mirror', 
+                  'http://docker.stat.auckland.ac.nz/R'))
 ```
 
 If you don't have a favourite, you can use the RStudio one: `http://cran.rstudio.com`.
@@ -16,7 +17,9 @@ If you don't have a favourite, you can use the RStudio one: `http://cran.rstudio
 
 All you need to do is run this command, and everything should take care of itself:
 ```R
-install.packages(c('iNZight', 'iNZightPlots', 'iNZightMR', 'iNZightRegression', 'iNZightTS', 'iNZightModules', 'iNZightTools', 'vit'))
+install.packages(c('iNZight', 'iNZightPlots', 'iNZightMR', 
+                   'iNZightRegression', 'iNZightTS', 'iNZightModules', 
+                   'iNZightTools', 'vit'))
 ```
 Leave off `vit` if you don't want that.
 
