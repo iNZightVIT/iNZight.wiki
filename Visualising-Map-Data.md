@@ -7,10 +7,18 @@ __Are there any better packages for plotting data onto maps? Are there any faste
 
 An idea situation would be:
 ```R
-iNZightPlot(lon, lat, data = mapdata, background = MAP_IMAGE)
+plot.inzmap <- function(...) {
+  ## ...
+  ## code code code code code
+  ## ...
+
+  iNZightPlot(lon, lat, data = mapdata, background = MAP_IMAGE)
+}
 ```
 
 If this was to happen, `MAP_IMAGE` could be saved for a range of (lat,lon) values and therefore only need downloading _once_, which would make it far more responsive. Everything else would just *work*---adding colour, changing labels, sizing by, colouring by, grouping by ... 
+
+This might just be a wrapper within `iNZightMaps`, or it might need to define some new methods (building off `iNZightPlots`).
 
 
 ### Sort out the GUI
