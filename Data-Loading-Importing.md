@@ -41,3 +41,7 @@ This needs rewriting to make it smarter and more flexible.
 __Smarter__: when user selects a file, check the extension, and display the guess (i.e., the file `cas.csv` will be read as a CSV file). Maybe even attempt to read the first few lines and display them in a `gtable`.
 
 __Flexible__: provide controls for stuff like delimiter (`,`, `;`, `.`, ...), encoding, localisation, data types(??). These could again be applied to the first few lines of the file and displayed (like Excel, I think).
+
+### More Format
+
+Importing from as many formats as possible: Excel (on mac, linux, ...), SPSS, SAS, ...
