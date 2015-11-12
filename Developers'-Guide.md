@@ -1,4 +1,6 @@
-# The Basic Difference from complier/byte-code/Imperative programming to R
+This guide was written a while ago. Please use it as a very basic guide only! It'll be updated/replaced when time permits.
+
+## The Basic Difference from complier/byte-code/Imperative programming to R
 ### complier and interpreter
 I shouldn't be the correct guy to talk this here. However, if you are also lack of computer science background like me, I am happy to share something that I touch before when I try to write different parts of this app.
 
