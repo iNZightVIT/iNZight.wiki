@@ -2,3 +2,5 @@ We have loads of new ideas that we want to implement in iNZight. Here are some o
 
 - [[More advanced data loading|Data Loading/Importing]]
 - [[Maps module|Visualising Map Data]]
+- [[Better Time Series module|Time Series Update]]
+- [[Add-on modules|Modules]]
