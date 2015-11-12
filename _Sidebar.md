@@ -4,5 +4,5 @@
 
 3. [[Development|Development]]
 
-  - [[Guide|Development_Guide]]
-  - [[New Ideas|Development_Ideas]]
+  - [[Guide|Developers' Guide]]
+  - [[New Ideas|Development Ideas]]
