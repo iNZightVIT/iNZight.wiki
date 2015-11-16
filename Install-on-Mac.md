@@ -30,6 +30,14 @@ library(vit)
 iNZightVIT()
 ```
 
+### Update
+
+To update iNZight, run
+```R
+update.packages(repos="http://docker.stat.auckland.ac.nz/R")
+```
+
+
 ## Installing Dependencies
 
 The dependencies are a bit tricky on some machines, especially older ones.
