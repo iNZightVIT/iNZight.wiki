@@ -4,7 +4,7 @@ There are three main dependencies, which you need first.
 
 1. [XQuartz](install-on-mac#xquartz)
 2. [GTK2+](install-on-mac#gtk)
-3. [R](install-on-mac#R)
+3. [R](install-on-mac#r)
 
 
 ## Install
