@@ -5,7 +5,7 @@ The Maps module is already fairly well developed and contained in the [`iNZightM
 
 __Are there any better packages for plotting data onto maps? Are there any faster ways of downloading maps?__
 
-An idea situation would be:
+An ideal situation would be:
 ```R
 plot.inzmap <- function(...) {
   ## ...
