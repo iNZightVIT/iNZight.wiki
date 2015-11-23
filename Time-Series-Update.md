@@ -1,5 +1,10 @@
 The Time Series module in iNZight is getting fairly outdated. It needs a really firm upgrade.
 
+### Important consideration & decision
+
+Will the iNZight Time Series retain animation (for learning) capabilities, or would these be better of separated into an online ("interactive") javascript-controlled application. That way the animation wouldn't need to be fixed up for slow devices (most of them now...) and instead the package could be rewritten more purely for analysis...
+
+
 ### Date formats
 
 The first issue is the extremely limited number of methods for coding date formats. iNZightTS only recognises:
