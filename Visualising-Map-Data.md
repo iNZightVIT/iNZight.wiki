@@ -33,3 +33,4 @@ We also need a way of "modularising" it, so that it can be download __as an addo
 - more than just "coordinates": country, region, city etc
 - factor data on maps: "bar chart" at each country/city etc
 - numerical data (one obs per area): sized dots, shaded region, etc
+- how would you present multiple numerical observations at each country/region/city/point?
