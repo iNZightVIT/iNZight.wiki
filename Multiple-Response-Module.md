@@ -21,7 +21,7 @@ Once created, the basic plot should just appear. Then a window that represents t
 | Group by: _________________  X   |
 |                                  |  <- add slider if selected
 |                                  |
-|   Summary Button  |   .....      |  <- I can't remember the other function...
+| Summary Button  |   Combinations |  <- I can't remember the other function...
 +----------------------------------+
 ```
 
