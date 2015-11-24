@@ -15,7 +15,7 @@ grep("iNZightModule-", available.packages())
 For any one module, it'll need to consist of two or three packages (whether there's a better way, I don't know ...).
 
 1. The R package that does all the heavy lifting (e.g., `iNZightMaps`). This __does not__ include any GUI stuff.
-2. The GUI package (`iNZightModule-Maps`) that integrates itself with iNZight and provides the user interface between iNZight and the package.
+2. The GUI package (`iNZightModule-Maps`) that integrates itself with iNZight and provides the user interface between iNZight and the package. __NOTE__ this will probably be migrated to the `iNZightModules` package.
 3. _Optional_: a data package, (`iNZightData-Maps`), that contains example data sets for the module. If there aren't many of them, they can probably just be included in the base package itself.
 
 
