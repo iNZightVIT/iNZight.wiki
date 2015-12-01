@@ -2,6 +2,4 @@
 
 2. [[Install|Install iNZight]]
 
-3. [[Development|Development]]
-  - [[Guide|Developers' Guide]]
-  - [[New Ideas|Development Ideas]]
+3. [Development](http://github.com/iNZightVIT/dev/wiki)
