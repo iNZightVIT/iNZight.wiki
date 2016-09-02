@@ -14,7 +14,7 @@ Once you have these installed, you should be able to install the necessary R pac
 install.packages(c("iNZight", "iNZightPlots", "iNZightMR", "iNZightTS",
                    "iNZightModules", "iNZightTools", "iNZightRegression",
                    "vit"),
-                repos = c("http://docker.stat.auckland.ac.nz/R",
+                repos = c("http://r.docker.stat.auckland.ac.nz/R",
                           "http://cran.stat.auckland.ac.nz"))  ## or your preferred CRAN mirror
 ```
 If you do not want the VIT module, simply omit it from the function call.
@@ -34,7 +34,7 @@ iNZightVIT()
 
 To update iNZight, run
 ```R
-update.packages(repos="http://docker.stat.auckland.ac.nz/R")
+update.packages(repos="http://r.docker.stat.auckland.ac.nz/R")
 ```
 
 
