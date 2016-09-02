@@ -50,7 +50,7 @@ Once you have (or think you have) all of the dependencies sorted, you can go ahe
 ```R
 install.packages(c("iNZight", "iNZightPlots", "iNZightMR", 
                    "iNZightModules", "iNZightTS", "iNZightRegression"),
-                 repos = c("http://docker.stat.auckland.ac.nz/R",
+                 repos = c("http://r.docker.stat.auckland.ac.nz/R",
                            "http://cran.stat.auckland.ac.nz"))  # or your preferred mirror
 ```
 
@@ -67,6 +67,6 @@ so we can add it to the pages above.
 
 We try to fix bugs ASAP, and are constantly developing iNZight. So to update, use the general R update function, but set the repository to ours:
 ```R
-update.packages(repos = "http://docker.stat.auckland.ac.nz/R")
+update.packages(repos = "http://r.docker.stat.auckland.ac.nz/R")
 ```
 
