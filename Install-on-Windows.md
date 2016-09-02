@@ -7,7 +7,7 @@ __DISCLAIMER__: iNZight has been developed as a GUI tool targeted towards non-ex
 We have our own repository hosting all of our `iNZight*` packages (and a few others). To add this, use the following:
 ```R
 options(repos = c('your_favourite_CRAN_mirror', 
-                  'http://docker.stat.auckland.ac.nz/R'))
+                  'http://r.docker.stat.auckland.ac.nz/R'))
 ```
 
 If you don't have a favourite, you can use the RStudio one: `http://cran.rstudio.com`.
